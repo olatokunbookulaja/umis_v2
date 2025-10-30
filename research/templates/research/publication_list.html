@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Publications' %}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{% trans 'Publications' %}</h1>
+<ul class="list-group">
+  {% for pub in publications %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <a href="{% url 'research:publication_detail' pk=pub.pk %}">{{ pub.title }}</a>
+      <small class="text-muted">{{ pub.published_on|default:'–' }}</small>
+    </li>
+  {% empty %}
+    <li class="list-group-item text-muted">{% trans 'No publications found.' %}</li>
+  {% endfor %}
+  
+</ul>
+{% include 'components/_pagination.html' %}
+{% endblock %}
+

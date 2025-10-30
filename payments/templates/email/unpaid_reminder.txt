@@ -1,0 +1,14 @@
+{% extends 'email/base_email.txt' %}
+{% block email_content %}
+Dear {{ user.get_full_name|default:user.get_username }},
+
+This is a friendly reminder that invoice {{ invoice.reference }} remains unpaid.
+Amount due: {{ invoice.currency }} {{ invoice.amount }}
+
+You can pay securely using the following link:
+{{ pay_url }}
+
+Regards,
+{{ brand_name }} Finance Office
+{% endblock %}
+

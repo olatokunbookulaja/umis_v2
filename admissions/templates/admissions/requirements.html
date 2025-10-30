@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Entry Requirements' %}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <h1 class="h3 mb-3">{% trans 'Entry Requirements' %}</h1>
+    <p class="text-body-secondary">{% trans 'Below are the general requirements for undergraduate and postgraduate admissions. Programmes may specify additional criteria.' %}</p>
+    <div class="card mb-3">
+      <div class="card-header">{% trans 'Undergraduate' %}</div>
+      <div class="card-body">
+        <ul class="mb-0">
+          <li>{% trans 'Minimum high school diploma or equivalent.' %}</li>
+          <li>{% trans 'Subject prerequisites may apply (e.g., Mathematics, English).' %}</li>
+          <li>{% trans 'Proof of identity and passport-sized photograph.' %}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header">{% trans 'Postgraduate' %}</div>
+      <div class="card-body">
+        <ul class="mb-0">
+          <li>{% trans 'Recognised bachelor’s degree (for masters) or masters (for doctoral).' %}</li>
+          <li>{% trans 'Transcripts and two academic/professional references.' %}</li>
+          <li>{% trans 'Statement of purpose and CV.' %}</li>
+        </ul>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="{% url 'admissions:cycle_list' %}">{% trans 'View Admission Cycles' %}</a>
+  </div>
+  <div class="col-lg-4">
+    {% include 'components/_news_events_widget.html' %}
+  </div>
+</div>
+{% endblock %}

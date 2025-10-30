@@ -1,0 +1,16 @@
+{% extends 'email/base_email.txt' %}
+{% block email_content %}
+Dear {{ user.get_full_name|default:user.get_username }},
+
+Congratulations! You have been offered admission.
+
+Reference: {{ application.reference }}
+Cycle: {{ application.cycle.title }}
+
+To review and respond to your offer, please visit:
+{{ detail_url }}
+
+Regards,
+{{ brand_name }} Admissions
+{% endblock %}
+

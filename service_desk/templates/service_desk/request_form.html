@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load i18n widget_tweaks %}
+{% block title %}{% trans 'New Service Request' %}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{% trans 'New Service Request' %}</h1>
+<form method="post" class="card p-3">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">{% trans 'Subject' %}</label>
+    {{ form.subject|add_class:'form-control' }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">{% trans 'Details' %}</label>
+    {{ form.body|add_class:'form-control' }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">{% trans 'Priority' %}</label>
+    {{ form.priority|add_class:'form-select' }}
+  </div>
+  <div>
+    <button class="btn btn-primary" type="submit">{% trans 'Submit Request' %}</button>
+    <a class="btn btn-outline-secondary" href="{% url 'service_desk:my_requests' %}">{% trans 'My Requests' %}</a>
+  </div>
+</form>
+{% endblock %}
+

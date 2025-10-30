@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Payment Return' %} — {{ title }}{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="h3 mb-3">{% trans 'Payment' %}: {{ title }}</h1>
+  {% if ok %}
+    <p class="text-success">{% trans 'Thank you. Your payment is being processed.' %}</p>
+  {% else %}
+    <p class="text-danger">{% trans 'We could not validate the payment.' %}</p>
+  {% endif %}
+  {% if reference %}
+    <p class="text-muted">Ref: {{ reference }}</p>
+  {% endif %}
+  <a class="btn btn-outline-primary" href="/">{% trans 'Continue' %}</a>
+</div>
+{% endblock %}
+

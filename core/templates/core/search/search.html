@@ -1,0 +1,45 @@
+{#core/templates/core/search/search.html#}
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Search" %}{% if query %} — “{{ query }}”{% endif %}{% endblock %}
+
+{% block content %}
+<section class="container--content">
+  <h1 class="mb-3">{% trans "Search" %}</h1>
+  <form class="mb-4" method="get" action="{% url 'core:search' %}">
+    <div class="input-group">
+      <input type="search" class="form-control" name="q" value="{{ query }}" placeholder="{% trans 'Search site…' %}" autofocus>
+      <button class="btn btn-primary" type="submit">{% trans "Search" %}</button>
+    </div>
+    <small class="text-muted">{% trans "Powered by PostgreSQL full-text search (with safe fallback)." %}</small>
+  </form>
+
+  {% if rate_limited %}
+    <div class="alert alert-warning">{% trans "Too many requests. Please try again in a moment." %}</div>
+  {% elif too_short %}
+    <p class="text-muted">{% blocktrans %}Type at least {{ min_len|default:2 }} characters to search.{% endblocktrans %}</p>
+  {% elif results %}
+    <p class="text-muted">{{ results|length }} {% trans "result" %}{{ results|length|pluralize }} {% trans "for" %} “<strong>{{ query }}</strong>”.</p>
+
+    <div class="list-group">
+      {% for r in results %}
+      <a class="list-group-item list-group-item-action" href="{{ r.url|default:'#' }}">
+        <div class="d-flex justify-content-between">
+          <h3 class="h6 mb-1">{{ r.title }}</h3>
+          {% if r.rank %}<span class="text-muted small">rank {{ r.rank|floatformat:3 }}</span>{% endif %}
+        </div>
+        {% if r.snippet %}
+           <div class="small text-muted clamp-2">{{ r.snippet|safe }}</div>
+        {% endif %}
+        <div class="small text-muted">{{ r.model }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    {% if query %}
+      <div class="alert alert-info">{% trans "No results found." %}</div>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

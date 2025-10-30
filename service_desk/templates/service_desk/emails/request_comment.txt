@@ -1,0 +1,8 @@
+{{ site_name }} — New comment on request
+
+Subject: {{ request.subject }}
+From: {{ comment.user.get_username }}
+
+{{ comment.body }}
+
+Open: {{ url }}

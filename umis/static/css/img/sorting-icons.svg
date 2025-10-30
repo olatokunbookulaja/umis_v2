@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <g fill="currentColor">
+    <path d="M8 4l-4 4h8L8 4z"/>
+    <path d="M8 12l4-4H4l4 4z"/>
+  </g>
+</svg>

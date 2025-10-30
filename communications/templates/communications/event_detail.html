@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{{ object.title }} – {% trans 'Event' %}{% endblock %}
+{% block meta_description %}{{ object.title }}{% endblock %}
+{% block og_title %}{{ object.title }}{% endblock %}
+{% block og_description %}{{ object.title }}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{{ object.title }}</h1>
+<dl class="row">
+  <dt class="col-sm-3">{% trans 'Starts' %}</dt>
+  <dd class="col-sm-9">{{ object.starts_at }}</dd>
+  <dt class="col-sm-3">{% trans 'Ends' %}</dt>
+  <dd class="col-sm-9">{{ object.ends_at|default:'–' }}</dd>
+</dl>
+<div class="card"><div class="card-body">{{ object.description|linebreaks }}</div></div>
+{% endblock %}
+

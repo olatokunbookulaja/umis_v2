@@ -1,0 +1,16 @@
+{#core/templates/core/search/search_detail.html#}
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ object.title }}{% endblock %}
+
+{% block content %}
+<section class="container--content">
+  <h1 class="mb-2">{{ object.title }}</h1>
+  {% if object.body %}
+    <div class="mb-3">{{ object.body|safe }}</div>
+  {% endif %}
+  {% if object.content_object and object.content_object.get_absolute_url %}
+    <a class="btn btn-primary" href="{{ object.content_object.get_absolute_url }}">{% trans "Go to item" %}</a>
+  {% endif %}
+</section>
+{% endblock %}

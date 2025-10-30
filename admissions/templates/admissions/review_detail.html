@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load i18n widget_tweaks %}
+{% block title %}{% trans 'Review Application' %} – {{ application.reference }}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{% trans 'Review Application' %} — {{ application.reference }}</h1>
+
+<form method="post" class="card p-3">
+  {% csrf_token %}
+  <div class="form-check mb-2">
+    {{ form.is_complete|add_class:'form-check-input' }}
+    <label class="form-check-label">{% trans 'Application complete' %}</label>
+  </div>
+  <div class="form-check mb-2">
+    {{ form.has_required_docs|add_class:'form-check-input' }}
+    <label class="form-check-label">{% trans 'Has required documents' %}</label>
+  </div>
+  <div class="form-check mb-3">
+    {{ form.is_eligible|add_class:'form-check-input' }}
+    <label class="form-check-label">{% trans 'Eligible' %}</label>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">{% trans 'Notes' %}</label>
+    {{ form.notes|add_class:'form-control' }}
+  </div>
+  <div>
+    <button type="submit" class="btn btn-primary">{% trans 'Save Review' %}</button>
+    <a href="{% url 'admissions:review_list' %}" class="btn btn-outline-secondary">{% trans 'Back' %}</a>
+  </div>
+</form>
+{% endblock %}
+

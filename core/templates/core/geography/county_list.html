@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ state.name }} · {% trans "Counties" %}{% endblock %}
+{% block content %}
+<section class="container--content">
+  <nav aria-label="breadcrumb" class="breadcrumb">
+    <a class="breadcrumb-item" href="{% url 'core:state_list' %}">{% trans "States" %}</a>
+    <a class="breadcrumb-item" href="{{ state.get_absolute_url }}">{{ state.name }}</a>
+    <span class="breadcrumb-item active">{% trans "Counties" %}</span>
+  </nav>
+
+  <h1 class="mb-3">{{ state.name }} — {% trans "Counties" %}</h1>
+
+  {% if counties %}
+    <div class="list-group">
+      {% for c in counties %}
+        <a class="list-group-item list-group-item-action" href="{{ c.get_absolute_url }}">{{ c.name }}</a>
+      {% endfor %}
+    </div>
+    {% include "components/_pagination.html" with page_obj=page_obj %}
+  {% else %}
+    <p class="text-muted">{% trans "No counties." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

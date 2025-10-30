@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ object.name }}{% endblock %}
+{% block content %}
+<section class="container--content">
+  <h1 class="mb-3">{{ object.name }}</h1>
+  {% if object.code %}<p class="text-muted">{% trans "Code" %}: {{ object.code }}</p>{% endif %}
+
+  <h2 class="h5 mt-4 mb-2">{% trans "Departments" %}</h2>
+  {% if departments %}
+    <ul class="list-group">
+      {% for d in departments %}
+        <li class="list-group-item"><a class="text-decoration-none" href="{{ d.get_absolute_url }}">{{ d.name }}</a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted">{% trans "No departments." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

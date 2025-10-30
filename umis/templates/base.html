@@ -1,0 +1,93 @@
+{# umis/templates/base.html #}
+{% load static i18n %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}" data-bs-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{% block title %}UMIS{% endblock %}</title>
+
+  {# --- SEO / Social --- #}
+  <meta name="description" content="{% block meta_description %}{% trans 'Unified University Management Information System' %}{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}UMIS{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{% trans 'Admissions, academics, finance, library, residences — all in one place.' %}{% endblock %}">
+  <meta property="og:type" content="website">
+  {% if request %}<link rel="canonical" href="{{ request.build_absolute_uri }}">{% endif %}
+  <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+
+  {# --- Performance hints --- #}
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+
+  {# --- Bootstrap CSS (SRI + crossorigin) --- #}
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6Aeww+vBqEa2fM1c3gLw4z7hT4m3zT2xY6sM4R2x7a9c8zR3x0zF8q7t"
+    crossorigin="anonymous">
+
+  {# --- App CSS --- #}
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+
+  {# Per-page CSS hook #}
+  {% block extra_css %}{% endblock %}
+</head>
+
+{# Optional background image via a safe variable you set in a context processor (not request.*) #}
+<body class="bg-body-tertiary" {% if umis_background_style %}style="{{ umis_background_style|safe }}"{% endif %}>
+
+  {# Global skip link for a11y #}
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-sm btn-outline-primary" href="#main-content">
+    {% trans "Skip to content" %}
+  </a>
+
+  {# Navbar include (use consistent include path) #}
+  {% include 'components/_navbar.html' %}
+
+  <main id="main-content" class="container-xxl my-4">
+    <div class="mx-auto" style="max-width:80vw">
+
+      {# Optional hero slot #}
+      {% block hero %}{% endblock %}
+
+      {# Django messages #}
+      {% block messages %}
+        {% if messages %}
+          <div class="mb-3" aria-live="polite" aria-atomic="true">
+            {% for m in messages %}
+              {# Map non-Bootstrap tags gracefully #}
+              {% if 'error' in m.tags %}{% with 'danger' as level %}{% else %}{% with m.tags as level %}{% endif %}
+              <div class="alert alert-{{ level|default:'info' }} alert-dismissible fade show" role="alert">
+                {{ m }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{% trans 'Close' %}"></button>
+              </div>
+              {% endwith %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endblock %}
+
+      {# Main page slot (single definition only) #}
+      {% block content %}{% endblock %}
+
+    </div>
+  </main>
+
+  {% include 'components/_footer.html' %}
+  {% include 'components/_toasts.html' %}
+
+  {# --- JS (defer), no jQuery unless you truly need it --- #}
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  {# Tiny helpers: theme toggle, auto-dismiss alerts, Toast API, CSRF for HTMX (if used) #}
+  <script defer src="{% static 'js/site.js' %}"></script>
+
+  {# Per-page JS hook #}
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

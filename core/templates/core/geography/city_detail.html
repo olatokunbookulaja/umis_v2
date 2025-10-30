@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ object.name }}{% endblock %}
+{% block content %}
+<section class="container--content">
+  <nav class="breadcrumb" aria-label="breadcrumb">
+    <a class="breadcrumb-item" href="{% url 'core:state_list' %}">{% trans "States" %}</a>
+    <a class="breadcrumb-item" href="{{ state.get_absolute_url }}">{{ state.name }}</a>
+    <a class="breadcrumb-item" href="{{ county.get_absolute_url }}">{{ county.name }}</a>
+    <span class="breadcrumb-item active">{{ object.name }}</span>
+  </nav>
+
+  <h1 class="mb-3">{{ object.name }}</h1>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <dl class="row mb-0">
+            {% if object.latitude %}<dt class="col-4">{% trans "Latitude" %}</dt><dd class="col-8">{{ object.latitude }}</dd>{% endif %}
+            {% if object.longitude %}<dt class="col-4">{% trans "Longitude" %}</dt><dd class="col-8">{{ object.longitude }}</dd>{% endif %}
+            {% if object.elevation_m %}<dt class="col-4">{% trans "Elevation (m)" %}</dt><dd class="col-8">{{ object.elevation_m }}</dd>{% endif %}
+            {% if object.population %}<dt class="col-4">{% trans "Population" %}</dt><dd class="col-8">{{ object.population|intcomma }}</dd>{% endif %}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="h5 mt-4 mb-2">{% trans "Campuses" %}</h2>
+  {% if campuses %}
+    <ul class="list-group">
+      {% for campus in campuses %}
+        <li class="list-group-item"><a class="text-decoration-none" href="{{ campus.get_absolute_url }}">{{ campus.name }}</a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted">{% trans "No campuses." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

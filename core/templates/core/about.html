@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'About' %}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <h1 class="h4">{% trans 'About the University' %}</h1>
+  <p class="text-muted">{% trans 'Learn more about our mission, vision, and academic excellence.' %}</p>
+</div>
+
+{% include 'components/_news_events_widget.html' %}
+{% endblock %}

@@ -1,0 +1,16 @@
+Dear {{ user.get_full_name|default:user.get_username }},
+
+Thank you for your payment. Here are your receipt details:
+
+- Invoice: {{ invoice.reference }}
+- Amount: {{ invoice.currency }} {{ invoice.amount }}
+- Status: {{ invoice.status }}
+
+You can verify this receipt at:
+{{ verify_url }}
+
+The PDF receipt is attached to this email for your records.
+
+Regards,
+{{ university_name|default:"University" }} Finance Office
+

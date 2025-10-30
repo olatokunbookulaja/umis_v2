@@ -1,0 +1,13 @@
+{# components/_toasts.html #}
+<div id="umis-toasts" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;"></div>
+
+<template id="umis-toast-template">
+  <div class="toast align-items-center border-0 shadow" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto toast-title">Notice</strong>
+      <small class="text-muted">now</small>
+      <button type="button" class="btn-close ms-2 mb-1" data-bs-dismiss="toast" aria-label="{% trans 'Close' %}"></button>
+    </div>
+    <div class="toast-body"></div>
+  </div>
+</template>

@@ -1,0 +1,43 @@
+
+
+#Ignore vscode AI rules
+.github/instructions/codacy.instructions.md
+.env.env
+# Ignore env and secrets
+.env
+*.env
+*.secret
+# Ignore Python cache files
+# Python
+*.pyc
+__pycache__/
+
+# Django
+*.log
+*.pot
+*.pyc
+media/
+staticfiles/
+.env
+
+# PostgreSQL
+*.pgsql
+*.sql
+*.dump
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Build
+*.egg-info/
+dist/
+build/
+# Ignore local caches
+.cache.sqlite
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+

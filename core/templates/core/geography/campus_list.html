@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ city.name }} · {% trans "Campuses" %}{% endblock %}
+{% block content %}
+<section class="container--content">
+  <nav class="breadcrumb" aria-label="breadcrumb">
+    <a class="breadcrumb-item" href="{% url 'core:state_list' %}">{% trans "States" %}</a>
+    <a class="breadcrumb-item" href="{{ state.get_absolute_url }}">{{ state.name }}</a>
+    <a class="breadcrumb-item" href="{{ county.get_absolute_url }}">{{ county.name }}</a>
+    <a class="breadcrumb-item" href="{{ city.get_absolute_url }}">{{ city.name }}</a>
+    <span class="breadcrumb-item active">{% trans "Campuses" %}</span>
+  </nav>
+
+  <h1 class="mb-3">{{ city.name }} — {% trans "Campuses" %}</h1>
+
+  {% if campuses %}
+    <div class="list-group">
+      {% for campus in campuses %}
+        <a class="list-group-item list-group-item-action" href="{{ campus.get_absolute_url }}">{{ campus.name }}</a>
+      {% endfor %}
+    </div>
+    {% include "components/_pagination.html" with page_obj=page_obj %}
+  {% else %}
+    <p class="text-muted">{% trans "No campuses." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

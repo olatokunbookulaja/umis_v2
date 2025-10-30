@@ -1,0 +1,131 @@
+{# templates/components/_navbar.html #}
+{% load static i18n nav_active %}
+
+<nav class="navbar navbar-expand-lg sticky-top bg-dark" data-bs-theme="dark" aria-label="Main navigation">
+  <div class="container-xxl">
+
+    {# Brand #}
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'core:home' %}">
+      <img src="{% static 'img/logo.png' %}" alt="Clismart University" class="navbar-logo" height="48" width="auto">
+      <span class="fw-bold">Clismart University</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#umisMainNav"
+            aria-controls="umisMainNav" aria-expanded="false" aria-label="{% trans 'Toggle navigation' %}">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="umisMainNav">
+      {# Left: primary nav #}
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link {% active_if_namespace 'core' request %}" href="{% url 'core:home' %}">{% trans "Home" %}</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% active_if_namespace 'communications' request %}" href="#" id="newsEventsMenu"
+             role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            {% trans "News & Events" %}
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="newsEventsMenu">
+            <li><a class="dropdown-item" href="{% url 'communications:post_list' %}">{% trans "News" %}</a></li>
+            <li><a class="dropdown-item" href="{% url 'communications:event_list' %}">{% trans "Events" %}</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'communications:news_feed_rss' %}">RSS (News)</a></li>
+            <li><a class="dropdown-item" href="{% url 'communications:news_feed_atom' %}">Atom (News)</a></li>
+            <li><a class="dropdown-item" href="{% url 'communications:events_feed_rss' %}">RSS (Events)</a></li>
+            <li><a class="dropdown-item" href="{% url 'communications:events_feed_atom' %}">Atom (Events)</a></li>
+          </ul>
+        </li>
+
+        {# Admissions mega-menu #}
+        <li class="nav-item dropdown position-static">
+          <a class="nav-link dropdown-toggle {% active_if_namespace 'admissions' request %}" href="#" id="admissionsMega"
+             role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            {% trans "Admissions" %}
+          </a>
+          <div class="dropdown-menu w-100 border-0 shadow p-3 p-lg-4" aria-labelledby="admissionsMega">
+            <div class="container">
+              <div class="row g-4">
+                <div class="col-12 col-lg-4">
+                  <h6 class="text-uppercase text-muted mb-2">{% trans "Apply" %}</h6>
+                  <ul class="list-unstyled">
+                    <li><a class="dropdown-item py-2" href="{% url 'admissions:apply' %}">{% trans "Start Application" %}</a></li>
+                    <li><a class="dropdown-item py-2" href="{% url 'admissions:cycles' %}">{% trans "Admission Cycles" %}</a></li>
+                    <li><a class="dropdown-item py-2" href="{% url 'admissions:status' %}">{% trans "Check Status" %}</a></li>
+                  </ul>
+                </div>
+                <div class="col-12 col-lg-4">
+                  <h6 class="text-uppercase text-muted mb-2">{% trans "Programs" %}</h6>
+                  <ul class="list-unstyled">
+                    <li><a class="dropdown-item py-2" href="{% url 'core:programmes' %}">{% trans "Programmes & Departments" %}</a></li>
+                    <li><a class="dropdown-item py-2" href="{% url 'core:courses' %}">{% trans "Courses Catalog" %}</a></li>
+                    <li><a class="dropdown-item py-2" href="{% url 'core:tuition_fees' %}">{% trans "Tuition & Fees" %}</a></li>
+                  </ul>
+                </div>
+                <div class="col-12 col-lg-4">
+                  <h6 class="text-uppercase text-muted mb-2">{% trans "Help & Policies" %}</h6>
+                  <ul class="list-unstyled">
+                    <li><a class="dropdown-item py-2" href="{% url 'admissions:requirements' %}">{% trans "Entry Requirements" %}</a></li>
+                    <li><a class="dropdown-item py-2" href="{% url 'admissions:faqs' %}">{% trans "FAQs" %}</a></li>
+                    <li><a class="dropdown-item py-2" href="{% url 'admissions:contact' %}">{% trans "Contact Admissions" %}</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% active_if_namespace 'people' request %}" href="#" id="studentsMenu"
+             role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            {% trans "Students" %}
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="studentsMenu">
+            <li><a class="dropdown-item" href="{% url 'people:student_dashboard' %}">{% trans "Dashboard" %}</a></li>
+            <li><a class="dropdown-item" href="{% url 'academics:enrolments' %}">{% trans "Enrollments" %}</a></li>
+            <li><a class="dropdown-item" href="{% url 'academics:results' %}">{% trans "Results & Transcripts" %}</a></li>
+          </ul>
+        </li>
+
+        {# External link that should always appear active #}
+        <li class="nav-item">
+          <a class="nav-link active" href="https://library.example.edu" target="_blank" rel="noopener noreferrer"
+             data-always-active="true">
+            {% trans "Library" %} <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+        </li>
+
+      </ul>
+
+      {# Right: search + theme + cta/login #}
+      <form class="d-flex align-items-center nav-search-wrap me-2" role="search" action="{% url 'core:search' %}" method="get">
+        <label for="site-search" class="visually-hidden">{% trans "Search" %}</label>
+        <input id="site-search" class="form-control form-control-sm me-2" type="search" name="q"
+               placeholder="{% trans 'Search programmes, courses, people…' %}" value="{{ request.GET.q|default_if_none:'' }}">
+        <button class="btn btn-sm btn-outline-light" type="submit">{% trans "Search" %}</button>
+      </form>
+
+      <div class="btn-group me-2" role="group" aria-label="{% trans 'Theme' %}">
+        <button class="btn btn-sm btn-outline-light" type="button" data-theme="light" title="{% trans 'Light' %}">
+          <i class="bi bi-sun"></i>
+        </button>
+        <button class="btn btn-sm btn-outline-light" type="button" data-theme="dark" title="{% trans 'Dark' %}">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+        <button class="btn btn-sm btn-outline-light" type="button" data-theme="auto" title="{% trans 'Auto' %}">
+          <i class="bi bi-circle-half"></i>
+        </button>
+      </div>
+
+      {% if request.user.is_authenticated %}
+        <a class="btn btn-sm btn-primary me-2" href="{% url 'people:profile' %}">{% trans "My Profile" %}</a>
+        <a class="btn btn-sm btn-outline-light" href="{% url 'account_logout' %}">{% trans "Logout" %}</a>
+      {% else %}
+        <a class="btn btn-sm btn-apply me-2" href="{% url 'admissions:apply' %}">{% trans "Apply now" %}</a>
+        <a class="btn btn-sm btn-outline-light" href="{% url 'account_login' %}">{% trans "Sign in" %}</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{{ object.title }} – {% trans 'Assignment' %}{% endblock %}
+{% block meta_description %}{{ object.title }}{% endblock %}
+{% block og_title %}{{ object.title }}{% endblock %}
+{% block og_description %}{{ object.title }}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{{ object.title }}</h1>
+<p class="text-muted">{{ object.course.code|default:'' }} • {{ object.due_at|default:'–' }}</p>
+<div class="card"><div class="card-body"><pre class="mb-0">{{ object.description }}</pre></div></div>
+{% endblock %}

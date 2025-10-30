@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Submit Application' %} – {{ application.reference }}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{% trans 'Submit Application' %} — {{ application.reference }}</h1>
+
+<div class="alert alert-info">
+  {% trans 'Submitting locks your application. You will not be able to edit choices, uploads, education history or referees.' %}
+  {% trans 'You can still withdraw later if permitted by the admissions office.' %}
+  
+</div>
+
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-primary" type="submit">{% trans 'Submit now' %}</button>
+  <a class="btn btn-outline-secondary" href="{% url 'admissions:application_detail' reference=application.reference %}">{% trans 'Back' %}</a>
+</form>
+{% endblock %}
+

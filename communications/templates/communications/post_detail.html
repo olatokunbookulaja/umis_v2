@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{{ object.title }} – {% trans 'News' %}{% endblock %}
+{% block meta_description %}{{ object.title }}{% endblock %}
+{% block og_title %}{{ object.title }}{% endblock %}
+{% block og_description %}{{ object.title }}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{{ object.title }}</h1>
+<div class="text-muted small mb-2">{{ object.published_at|default:'–' }}</div>
+<div class="card"><div class="card-body">{{ object.body|linebreaks }}</div></div>
+{% endblock %}
+

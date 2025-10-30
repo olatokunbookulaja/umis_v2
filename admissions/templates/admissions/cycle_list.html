@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Admission Cycles' %}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{% trans 'Admission Cycles' %}</h1>
+
+<div class="list-group">
+  {% for c in cycles %}
+  <a href="{% url 'admissions:apply_html' slug=c.slug %}" class="list-group-item list-group-item-action">
+    <div class="d-flex w-100 justify-content-between">
+      <h5 class="mb-1">{{ c.title }}</h5>
+      {% if c.opens_on %}<small class="text-muted">{{ c.opens_on }}{% if c.closes_on %} – {{ c.closes_on }}{% endif %}</small>{% endif %}
+    </div>
+    {% if c.description %}<p class="mb-1 text-muted">{{ c.description|truncatewords:40 }}</p>{% endif %}
+  </a>
+  {% empty %}
+  <div class="alert alert-info">{% trans 'No admission cycles are available.' %}</div>
+  {% endfor %}
+</div>
+
+{% include 'components/_pagination.html' %}
+{% endblock %}
+

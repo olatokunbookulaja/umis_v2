@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Committees" %}{% endblock %}
+{% block content %}
+<section class="container--content">
+  <h1 class="mb-3">{% trans "Committees" %}</h1>
+  {% if committees %}
+    <div class="list-group">
+      {% for c in committees %}
+        <a class="list-group-item list-group-item-action" href="{{ c.get_absolute_url }}">{{ c.name }}</a>
+      {% endfor %}
+    </div>
+    {% include "components/_pagination.html" with page_obj=page_obj %}
+  {% else %}
+    <p class="text-muted">{% trans "No committees found." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Exams' %}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{% trans 'Exams' %}</h1>
+<div class="list-group">
+  {% for e in exams %}
+    <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="{% url 'exams:exam_detail' pk=e.pk %}">
+      <span>{{ e.title }}</span>
+      <small class="text-muted">{{ e.course.code|default:'' }} • {{ e.starts_at }}</small>
+    </a>
+  {% empty %}
+    <div class="list-group-item text-muted">{% trans 'No exams scheduled.' %}</div>
+  {% endfor %}
+</div>
+{% include 'components/_pagination.html' %}
+{% endblock %}
+

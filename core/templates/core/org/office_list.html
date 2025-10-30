@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Offices" %}{% endblock %}
+{% block content %}
+<section class="container--content">
+  <h1 class="mb-3">{% trans "Offices" %}</h1>
+  {% if offices %}
+    <div class="list-group">
+      {% for o in offices %}
+        <a class="list-group-item list-group-item-action" href="{{ o.get_absolute_url }}">{{ o.name }}</a>
+      {% endfor %}
+    </div>
+    {% include "components/_pagination.html" with page_obj=page_obj %}
+  {% else %}
+    <p class="text-muted">{% trans "No offices found." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

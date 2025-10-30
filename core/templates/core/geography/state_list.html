@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "States" %}{% endblock %}
+{% block content %}
+<section class="container--content">
+  <h1 class="mb-3">{% trans "States" %}</h1>
+  {% if states %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+      {% for s in states %}
+      <div class="col">
+        <div class="card hover-card">
+          <div class="card-body">
+            <h3 class="h5 mb-1"><a class="stretched-link text-decoration-none" href="{{ s.get_absolute_url }}">{{ s.name }}</a></h3>
+            <div class="text-muted small">{{ s.country }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% include "components/_pagination.html" with page_obj=page_obj %}
+  {% else %}
+    <p class="text-muted">{% trans "No states found." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

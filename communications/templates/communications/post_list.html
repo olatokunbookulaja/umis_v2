@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'News' %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 gap-2 flex-wrap">
+  <h1 class="h4 mb-0">{% trans 'News' %}</h1>
+  <form method="get" class="d-flex" role="search">
+    <input class="form-control form-control-sm me-2" name="q" value="{{ q }}" placeholder="{% trans 'Search' %}">
+    <button class="btn btn-sm btn-outline-secondary" type="submit">{% trans 'Go' %}</button>
+  </form>
+  <div class="ms-2">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'communications:news_feed_rss' %}">RSS</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'communications:news_feed_atom' %}">Atom</a>
+  </div>
+  <div class="ms-auto">
+    <div class="btn-group btn-group-sm" role="group" aria-label="Filter">
+      <a class="btn btn-outline-primary" href="{% url 'communications:post_list' %}">{% trans 'All' %}</a>
+      <a class="btn btn-outline-primary" href="{% url 'communications:post_list' %}?featured=1">{% trans 'Featured' %}</a>
+      <a class="btn btn-outline-secondary" href="{% url 'communications:post_list' %}?since=7d">{% trans 'Past week' %}</a>
+    </div>
+  </div>
+  
+</div>
+<div class="list-group">
+  {% for p in posts %}
+    <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="{% url 'communications:post_detail' slug=p.slug %}">
+      <span>{{ p.title }}</span>
+      <small class="text-muted">{{ p.published_at|default:'–' }}</small>
+    </a>
+  {% empty %}
+    <div class="list-group-item text-muted">{% trans 'No news found.' %}</div>
+  {% endfor %}
+</div>
+{% include 'components/_pagination.html' %}
+{% endblock %}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <body style="margin:0;padding:0;background-color:#f8f9fa;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f9fa;">
+      <tr>
+        <td align="center" style="padding:24px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);">
+            <tr>
+              <td style="background:#0d6efd;color:#fff;padding:16px 20px;font-size:18px;font-weight:600;">
+                {{ brand_name|default:"University" }}
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:20px;color:#222;font-size:16px;line-height:1.5;">
+                {% block email_content %}{% endblock %}
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:16px 20px;color:#6c757d;font-size:12px;border-top:1px solid #e9ecef;">
+                &copy; {{ now|date:"Y" }} {{ brand_name|default:"University" }}. All rights reserved.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+  </html>
+

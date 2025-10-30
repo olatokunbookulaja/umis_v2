@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ object.name }}{% endblock %}
+{% block content %}
+<section class="container--content">
+  <nav class="breadcrumb" aria-label="breadcrumb">
+    <a class="breadcrumb-item" href="{% url 'core:state_list' %}">{% trans "States" %}</a>
+    <a class="breadcrumb-item" href="{{ state.get_absolute_url }}">{{ state.name }}</a>
+    <a class="breadcrumb-item" href="{{ county.get_absolute_url }}">{{ county.name }}</a>
+    <a class="breadcrumb-item" href="{{ city.get_absolute_url }}">{{ city.name }}</a>
+    <span class="breadcrumb-item active">{{ object.name }}</span>
+  </nav>
+
+  <h1 class="mb-3">{{ object.name }}</h1>
+  {% if object.code %}<p class="text-muted mb-2">{% trans "Code" %}: {{ object.code }}</p>{% endif %}
+  {% if object.address %}<p class="mb-3">{{ object.address }}</p>{% endif %}
+
+  {% if object.is_main_campus %}
+    <span class="badge text-bg-success">{% trans "Main Campus" %}</span>
+  {% endif %}
+</section>
+{% endblock %}

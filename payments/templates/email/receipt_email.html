@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <body style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#222;">
+    <p>Dear {{ user.get_full_name|default:user.get_username }},</p>
+    <p>Thank you for your payment. Here are your receipt details:</p>
+    <ul>
+      <li><strong>Invoice:</strong> {{ invoice.reference }}</li>
+      <li><strong>Amount:</strong> {{ invoice.currency }} {{ invoice.amount }}</li>
+      <li><strong>Status:</strong> {{ invoice.status }}</li>
+    </ul>
+    <p>
+      You can <a href="{{ verify_url }}">verify this receipt online</a>. A PDF copy is attached.
+    </p>
+    <p>Regards,<br>{{ university_name|default:"University" }} Finance Office</p>
+  </body>
+  </html>
+

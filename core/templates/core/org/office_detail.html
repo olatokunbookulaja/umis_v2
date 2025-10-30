@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ object.name }}{% endblock %}
+{% block content %}
+<section class="container--content">
+  <h1 class="mb-2">{{ object.name }}</h1>
+  {% if object.parent %}<p class="text-muted">{% trans "Parent office" %}: {{ object.parent.name }}</p>{% endif %}
+</section>
+{% endblock %}

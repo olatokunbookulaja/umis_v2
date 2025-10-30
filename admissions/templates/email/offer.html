@@ -1,0 +1,12 @@
+{% extends 'email/base_email.html' %}
+{% block email_content %}
+<p>Dear {{ user.get_full_name|default:user.get_username }},</p>
+<p>Congratulations! You have been offered admission.</p>
+<ul>
+  <li><strong>Reference:</strong> {{ application.reference }}</li>
+  <li><strong>Cycle:</strong> {{ application.cycle.title }}</li>
+  </ul>
+<p>To review and respond to your offer, please <a href="{{ detail_url }}">open your application</a>.</p>
+<p>Regards,<br>{{ brand_name }} Admissions</p>
+{% endblock %}
+

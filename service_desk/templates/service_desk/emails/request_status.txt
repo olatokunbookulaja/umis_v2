@@ -1,0 +1,7 @@
+{{ site_name }} — Request status updated
+
+Subject: {{ request.subject }}
+Status: {{ request.get_status_display }}
+Priority: {{ request.get_priority_display }}
+
+Open: {{ url }}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Admissions FAQs' %}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <h1 class="h3 mb-3">{% trans 'Frequently Asked Questions' %}</h1>
+    <div class="accordion" id="faqs">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="q1"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1">{% trans 'How do I start an application?' %}</button></h2>
+        <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#faqs"><div class="accordion-body">{% blocktrans %}Visit the Admission Cycles page and select an open cycle to begin. You can save a draft and continue later.{% endblocktrans %}</div></div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="q2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">{% trans 'What documents do I need?' %}</button></h2>
+        <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faqs"><div class="accordion-body">{% blocktrans %}Typically you will upload transcripts, ID, and any programme-specific requirements. See the requirements page for details.{% endblocktrans %}</div></div>
+      </div>
+    </div>
+    <a class="btn btn-outline-primary mt-3" href="{% url 'admissions:cycle_list' %}">{% trans 'View Admission Cycles' %}</a>
+  </div>
+  <div class="col-lg-4">
+    {% include 'components/_news_events_widget.html' %}
+  </div>
+</div>
+{% endblock %}

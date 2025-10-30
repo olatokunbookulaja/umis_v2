@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Contact Admissions' %}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <h1 class="h3 mb-3">{% trans 'Contact Admissions' %}</h1>
+    <div class="card card-body">
+      <p class="mb-1"><strong>{% trans 'Email' %}:</strong> {{ university_contact_email|default:'admissions@example.edu' }}</p>
+      <p class="mb-1"><strong>{% trans 'Address' %}:</strong> {{ university_address|default:'University Address' }}</p>
+      <p class="mb-0"><strong>{% trans 'Phone' %}:</strong> {{ university_contact_phone|default:'+000 000 0000' }}</p>
+    </div>
+    <a class="btn btn-outline-primary mt-3" href="{% url 'admissions:cycle_list' %}">{% trans 'View Admission Cycles' %}</a>
+  </div>
+  <div class="col-lg-4">
+    {% include 'components/_news_events_widget.html' %}
+  </div>
+</div>
+{% endblock %}

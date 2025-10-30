@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Faculties" %}{% endblock %}
+{% block content %}
+<section class="container--content">
+  <h1 class="mb-3">{% trans "Faculties" %}</h1>
+  {% if faculties %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+      {% for f in faculties %}
+      <div class="col">
+        <div class="card hover-card">
+          <div class="card-body">
+            <h3 class="h5 mb-1"><a class="stretched-link text-decoration-none" href="{{ f.get_absolute_url }}">{{ f.name }}</a></h3>
+            {% if f.code %}<div class="text-muted small">{{ f.code }}</div>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% include "components/_pagination.html" with page_obj=page_obj %}
+  {% else %}
+    <p class="text-muted">{% trans "No faculties found." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

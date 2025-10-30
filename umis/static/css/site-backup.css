@@ -1,0 +1,1017 @@
+/* ===================================================================
+   Clismart University — site.css (Production-graded)
+   Works alongside Bootstrap 5 and Tailwind (utility-first).
+   FILE PATH: umis/umis/static/css/site.css
+   Created by: @clismart (https://clismart.com)
+   Version: 2025.10.09 (modernized)
+   License: MIT (https://opensource.org/license/mit/)
+
+   Notes:
+   • Zero-conf with Bootstrap 5 + Tailwind. Low-specificity selectors via :where()
+   • Uses CSS custom properties (design tokens) + logical properties for RTL safety
+   • Includes prefers-reduced-motion, dark mode (auto + data-theme override),
+     container queries, fluid type scale, and grid-first layouts.
+   • Keep components light—prefer utility classes from Tailwind/Bootstrap for spacing.
+   =================================================================== */
+
+/* -------------------------------------------------------------------
+   0) Base Reset & Opt-ins
+------------------------------------------------------------------- */
+:root {
+  color-scheme: light dark; /* hint UA for form controls */
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Roboto Regular", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.6;
+  background: var(--surface-page);
+  color: var(--text);
+}
+
+/* Accessible skip link */
+.skip-link{ position:absolute; inset-inline-start:-9999px; inset-block-start:auto; inline-size:1px; block-size:1px; overflow:hidden; }
+.skip-link:focus{
+  position:fixed; inset-inline-start:1rem; inset-block-start:1rem; inline-size:auto; block-size:auto; z-index:2000;
+  background: var(--surface);
+  color: var(--text-strong);
+  padding:.5rem .75rem; border-radius:.5rem; box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+
+/* Focus visible */
+:where(a,button,[role="button"],input,select,textarea):focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: .375rem; }
+
+/* Motion safety */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* static/css/site.css */
+@font-face {
+  font-family: "Denton";
+  src: url("/static/fonts/Denton-Regular.woff2") format("woff2"),
+       url("/static/fonts/Denton-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Denton";
+  src: url("/static/fonts/Denton-Bold.woff2") format("woff2"),
+       url("/static/fonts/Denton-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: bold;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Denton";
+  src: url("/static/fonts/Denton-Italic.woff2") format("woff2"),
+       url("/static/fonts/Denton-Italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+    font-family: 'Valentine Baby';
+    src: url('../fonts/ValentineBaby-DY4P9.otf') format('otf'),
+         url('../fonts/Starnight-XG9xg.otf') format('otf');
+    font-weight: bold;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Vurnia Regular';
+    src: url('../fonts/VurniaRegular-vnLVL.otf') format('otf');
+    font-weight: bold;
+    font-style: normal;
+}
+
+/* Example usage */
+/*body {
+    font-family: 'MyFont', Arial, sans-serif;
+}*/
+
+/* -------------------------------------------------------------------
+   1) Design Tokens
+------------------------------------------------------------------- */
+:root {
+  /* Brand */
+  --brand:            #9de772;;
+  --brand-700:        #6d075c;
+  --brand-50:         #4e3d0d;
+  --brand-contrast:   #063a64;
+
+  /* Neutrals */
+  --text:             #2b292a;
+  --text-muted:       #6c757d;
+  --text-strong:      #111;
+  --border:           #e5e7eb;
+  --shadow-color:     0 0% 0% / 0.08;
+
+  /* Surfaces */
+  --surface:          #ffffff;
+  --surface-soft:     #fbf7f7;
+  --surface-page:     #f7f8fb;
+
+  /* Radii & Effects */
+  --card-radius:      .75rem;
+  --focus-ring:       0 0 0 .22rem rgba(0,110,58,.25);
+
+  /* Layout */
+  --layout-max:       1600px;   /* comfortable wide max */
+  --container-pad:    1rem;
+  --container-pad-md: 1.25rem;
+
+  /* Content split */
+  --sidebar-width:    660px;    /* fixed sidebar track */
+  --main-sidebar-gap: clamp(2rem, 5vw, 4.5rem);
+
+  /* Fluid Type Scale */
+  --fs-300: clamp(.92rem,.82rem + .30vw,1rem);
+  --fs-400: clamp(1.00rem,.90rem + .50vw,1.125rem);
+  --fs-500: clamp(1.10rem,.95rem + .80vw,1.25rem);
+  --fs-600: clamp(1.25rem,1.00rem + 1.20vw,1.5rem);
+  --fs-700: clamp(1.50rem,1.10rem + 2.20vw,2.25rem);
+}
+
+/* Dark mode — auto */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text:           #e9ecef;
+    --text-muted:     #adb5bd;
+    --text-strong:    #fff;
+    --surface:        #0f1216;
+    --surface-soft:   #12161b;
+    --surface-page:   #0b0e12;
+    --border:         #1f2937;
+    --brand-50:       rgba(0,110,58,.15);
+    --shadow-color:   0 0% 100% / 0.04;
+  }
+}
+
+/* Dark mode — manual override: <html data-theme="dark"> */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --text:           #e9ecef;
+  --text-muted:     #adb5bd;
+  --text-strong:    #fff;
+  --surface:        #0f1216;
+  --surface-soft:   #12161b;
+  --surface-page:   #0b0e12;
+  --border:         #1f2937;
+  --brand-50:       rgba(0,110,58,.15);
+  --shadow-color:   0 0% 100% / 0.04;
+}
+
+/* -------------------------------------------------------------------
+   2) Layout Shell
+------------------------------------------------------------------- */
+.site-wrap { min-block-size:60vh; display:flex; flex-direction:column; }
+.main-shell { flex: 1; }
+
+/* Wider container with safe gutters */
+.container--content {
+  width: min(98% - 1.5rem, var(--layout-max));
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+@media (min-width: 968px) {
+  .container--content {
+    width: min(98% - 2rem, var(--layout-max));
+    padding-inline: var(--container-pad-md);
+  }
+}
+
+/* Grid utilities */
+.grid { display:grid; gap: 1.25rem; }
+
+/* Content + Sidebar grid */
+.content-grid { align-items: start; }
+@media (min-width: 992px) {
+  .content-grid {
+    grid-template-columns: minmax(0,1fr) var(--sidebar-width);
+    column-gap: var(--main-sidebar-gap);
+  }
+  .content-grid > section { grid-column: 1; position:relative; z-index:2; min-width:0; }
+  .content-grid > aside { grid-column: 2; position:relative; z-index:1; min-width:0; }
+}
+
+/* Sidebar affordance */
+.sidebar { position: sticky; top: 1rem; height: fit-content; }
+@media (min-width: 992px) {
+  .content-grid > aside {
+    margin-inline-start: clamp(3rem, 6vw, 6rem);
+    border-inline-start: 1px solid var(--border);
+    padding-inline-start: clamp(.75rem,1.5vw,1rem);
+    background: transparent;
+  }
+}
+
+/* Homepage stretch */
+.home .container--content { width: clamp(92vw, 98vw, var(--layout-max)); max-width:none; }
+.home .home-container { width: clamp(92vw,98vw,var(--layout-max)); margin-inline:auto; padding-inline:min(3vw,24px); padding-block:2.2rem 2.8rem; }
+
+/* Full-bleed helper */
+.bleed-x { position: relative; z-index: 0; }
+
+/* Rows wrap safety (Bootstrap rows) */
+main .row { flex-wrap: wrap; }
+
+/* Print tweaks */
+@media print {
+  .navbar,.offcanvas,.modal,.btn,.pagination { display:none !important; }
+  a[href]::after { content: " (" attr(href) ")"; font-size:.8em; color:#777; }
+  body { color: #000; background: #fff; }
+}
+
+/* -------------------------------------------------------------------
+   3) Typography & Media
+------------------------------------------------------------------- */
+:where(h1,h2,h3,h4,h5,h6) { font-family:"Valentine Baby", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; font-weight:700; margin-block-end:.5rem; }
+:where(h1,h2,h3) { text-wrap: balance; }
+:where(p) { margin-block-end: 1rem; }
+
+.balance { text-wrap: balance; }
+
+/* Fluid scale utilities */
+.fs-300{ font-size: var(--fs-300); }
+.fs-400{ font-size: var(--fs-400); }
+.fs-500{ font-size: var(--fs-500); }
+.fs-600{ font-size: var(--fs-600); }
+.fs-700{ font-size: var(--fs-700); }
+
+/* Media helpers */
+.object-fit-cover{ object-fit: cover; }
+.object-fit-contain{ object-fit: contain; }
+.img-soft{ border-radius:.5rem; box-shadow: 0 .25rem .75rem hsl(var(--shadow-color)); }
+
+/* Avatars */
+.avatar,.avatar-sm{ border-radius:1rem; object-fit:cover; display:inline-block; }
+.avatar{ inline-size:100px; block-size:100px; }
+.avatar-sm{ inline-size:72px; block-size:72px; }
+.avatar-lg{ inline-size:100px; block-size:100px; border-radius:50%; object-fit:cover; display:inline-block; }
+
+/* -------------------------------------------------------------------
+   4) Navigation & Offcanvas
+------------------------------------------------------------------- */
+/* Navbar brand/logo sizing */
+.navbar :where(.navbar-brand .navbar-logo, .navbar-logo) {
+  display:block;
+  height:80px; max-height:80px; inline-size:auto; object-fit:contain;
+}
+.home .navbar .navbar-brand .navbar-logo { height:80px; max-height:80px; }
+.navbar .navbar-brand .navbar-logo.img-fluid { max-width:none !important; }
+
+/* Center brand on small screens */
+@media (max-width: 767.98px) {
+  .navbar .container-fluid { justify-content: center; }
+  .navbar-toggler { position: absolute; inset-inline-end:1rem; }
+}
+
+/* Offcanvas polish */
+.offcanvas.offcanvas-end { transform: translateX(100%); opacity:0; transition: transform .35s ease, opacity .35s ease; box-shadow: -4px 0 12px rgba(0,0,0,.15); }
+.offcanvas.offcanvas-end.show { transform: translateX(0); opacity:1; }
+.offcanvas-backdrop { opacity: 0; transition: opacity .35s ease; }
+.offcanvas-backdrop.show { opacity: .5; }
+
+/* -------------------------------------------------------------------
+   5) Components
+------------------------------------------------------------------- */
+/* Cards */
+.card { border-radius: var(--card-radius); border:1px solid var(--border); background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.05); overflow:hidden; }
+.card-body { padding: 1rem 1.25rem; }
+.card h3 { margin: 0 0 .25rem 0; }
+.card-kpi { border-inline-start:4px solid var(--brand); }
+.hover-card { transition: transform .15s ease, box-shadow .15s ease; }
+.hover-card:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.12); }
+
+/* Buttons → brand map (works with Bootstrap variables) */
+.btn-primary, .btn-success {
+  --bs-btn-color:             #055805;
+  --bs-btn-bg:                var(--brand);
+  --bs-btn-border-color:      var(--brand);
+  --bs-btn-hover-color:       #20ec19;
+  --bs-btn-hover-bg:          var(--brand-700);
+  --bs-btn-hover-border-color:var(--brand-700);
+  --bs-btn-focus-shadow-rgb:  0,110,58;
+  --bs-btn-active-color:      #fff;
+  --bs-btn-active-bg:         var(--brand-700);
+  --bs-btn-active-border-color:var(--brand-700);
+  --bs-btn-disabled-color:    #fff;
+  --bs-btn-disabled-bg:       var(--brand);
+  --bs-btn-disabled-border-color:var(--brand);
+}
+.btn-outline-success{
+  --bs-btn-color: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand);
+  --bs-btn-hover-border-color: var(--brand);
+  --bs-btn-hover-color:#fff;
+}
+.btn-outline-light, .btn-outline-dark, .btn-outline-secondary { border-width: 3px; }
+
+/* Forms */
+.form-control:focus, .form-select:focus, .select2-selection:focus { border-color: var(--brand) !important; box-shadow: var(--focus-ring) !important; }
+
+/* Breadcrumbs */
+.breadcrumb { background: transparent; margin-block-end:1rem; padding:0; }
+.breadcrumb-item + .breadcrumb-item::before { content: "›"; color: var(--text-muted); padding:0 .4rem; font-size:.9rem; }
+
+/* Pagination */
+.pagination { justify-content: center; margin-block-start:1rem; }
+.page-link { color: var(--brand); }
+.page-link:hover { color: var(--brand-700); }
+.page-item.active .page-link { background-color: var(--brand); border-color: var(--brand); }
+
+/* Lists & Links */
+a { text-decoration: none; }
+:where(a:hover) { text-decoration: underline; }
+a:focus { outline:none; box-shadow: var(--focus-ring); border-radius:.375rem; }
+:where(a.btn, button) { font-family:"Denton", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; font-weight:700; }
+:where(a.btn:hover, button:hover) { text-decoration: none; }
+:where(a.btn:focus, button:focus) { outline:none; box-shadow: var(--focus-ring); border-radius:.375rem; }
+.list-group-item-action:hover { background-color: #d3f8be; }
+
+/* Tables */
+.table th { font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; }
+.table td { font-size:.95rem; }
+.text-monospace, .font-monospace { font-family: var(--bs-font-monospace, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace); font-size:.9rem; }
+
+/* Program cards (3-up responsive grid) */
+.programs-3-cards :where(.col) { padding:0; overflow:hidden; inline-size:100%; }
+.programs-3-cards .card-header { position:relative; }
+.programs-3-cards .card-header .ratio-4x3 { --bs-aspect-ratio: calc(3 / 4 * 100%); }
+.programs-3-cards .card-header h3 { position:absolute; inset-block-end:1rem; inset-inline-end:0; font-size:1.3rem; padding:.25rem .7rem; font-weight:700; background: color-mix(in srgb, #fff 75%, transparent); border-start-start-radius:.5rem; }
+.programs-3-cards .card-footer a.btn { text-transform:uppercase; font-size:.9rem; font-weight:600; letter-spacing:.85px; padding:.7rem; }
+.programs-3-cards .program-buttons .col { inline-size:48.5%; padding:0; }
+@media (min-width: 476px) { .programs-3-cards .card-header h3 { font-size:1.8rem; padding:.5rem .8rem; } }
+@media (min-width: 768px) {
+  .programs-3-cards .col { inline-size:32%; }
+  .programs-3-cards .program-buttons .col { inline-size:48%; }
+  .programs-3-cards .card-header h3 { font-size:1.3rem; padding:.25rem .7rem; }
+}
+
+/* Card grids (Grid-first; fall back to Bootstrap rows if needed) */
+.cards-grid, .programs-3-cards .row {
+  display:grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+/* News/Event thumbs */
+.news-thumb, .event-thumb { inline-size:100px; block-size:100px; border-radius:.5rem; object-fit:cover; }
+
+/* Admissions dashboard helpers */
+.badge-status { border:1px solid var(--border); font-size:.85rem; }
+.badge-status.draft { background:#f8f9fa; color:#495057; }
+.badge-status.submitted { background:#e8f1ff; color:#5f940a; border-color:#cfe2ff; }
+.badge-status.review { background:#fff3cd; color:#856404; border-color:#ffe69c; }
+.badge-status.offered { background:#d1f7e0; color:#0f5132; border-color:#a3e6c0; }
+.badge-status.rejected { background:#f8d7da; color:#842029; border-color:#f1aeb5; }
+.badge-status.withdrawn { background:#e2e3e5; color:#41464b; border-color:#d3d6d8; }
+.formset-group > .border { border-color: var(--border) !important; }
+
+/* Rich text wrapper */
+.rtx{ line-height:1.7; }
+.rtx img{ max-inline-size:100%; block-size:auto; }
+.rtx :where(h1,h2,h3,h4){ margin-block:1rem .5rem; }
+.rtx p{ margin-block-end:1rem; }
+.rtx :where(ul,ol){ padding-inline-start:1.25rem; margin-block-end:1rem; }
+
+/* Messages list */
+.list-group-item { border:none; border-block-end:1px solid var(--border); }
+.list-group-item:last-child { border-block-end:none; }
+
+/* Dashboard layout */
+.dashboard-grid { display:grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; }
+
+/* Select2 */
+.select2-container .select2-selection--single { block-size:2.5rem; padding:.375rem .75rem; border-color: var(--border); border-radius:.375rem; }
+.select2-container--default .select2-selection--single .select2-selection__rendered { line-height:1.5; padding-inline-start:0; }
+.select2-container--default .select2-selection--single .select2-selection__arrow { block-size:100%; }
+
+/* Tags, chips */
+.tag { display:inline-block; border:1px solid #a1222d; border-radius:9999px; padding:.1rem .5rem; margin:.1rem 0; font-size:.85rem; color:#334155; }
+.chips { display:flex; gap:.5rem; flex-wrap: wrap; }
+
+/* Breadcrumb & Pagination already above */
+
+/* -------------------------------------------------------------------
+   6) Utilities
+------------------------------------------------------------------- */
+/* Brand helpers */
+.bg-brand-50{ background-color: var(--brand-50); }
+.text-brand{ color: var(--brand) !important; }
+.text-brand-700{ color: var(--brand-700) !important; }
+.border-brand{ border-color: var(--brand) !important; }
+
+/* Clamp utilities */
+.clamp-1{ display:-webkit-box; -webkit-line-clamp:1; line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
+.clamp-2{ display:-webkit-box; -webkit-line-clamp:2; line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+/* Visually hidden but focusable */
+.sr-only-focusable:not(:focus):not(:focus-within){ position:absolute !important; inline-size:1px; block-size:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,1px,1px); white-space:nowrap; border:0; }
+
+/* Flow utility: evenly spaced vertical rhythm inside a wrapper */
+.flow > * + * { margin-block-start: clamp(.5rem, 1.2vw, 1rem); }
+
+/* Container queries for cards — widen layout progressively */
+@container (min-width: 700px) {
+  .cards-grid { grid-template-columns: repeat(12, 1fr); }
+  .cards-grid > * { grid-column: span 6; }
+}
+@container (min-width: 1100px) {
+  .cards-grid > * { grid-column: span 4; }
+}
+
+/* Create a container context on main content wrappers if you use CQ */
+.container-query { container-type: inline-size; container-name: content; }
+
+/* Home page min-height */
+.home-main { min-block-size: 80vh; }
+
+/* -------------------------------------------------------------------
+   7) Admin & Editors
+------------------------------------------------------------------- */
+.djrichtextfield { border:1px solid #ddd; border-radius:4px; }
+.djrichtextfield .djrichtextfield-toolbar { background:#b8f0da; border-block-end:1px solid #ddd; padding:4px; }
+
+/* Summernote editable area background */
+.note-editor .note-editable{ background-color: #ddf8d1 !important; }
+
+/* -------------------------------------------------------------------
+   8) Hero / Branding
+------------------------------------------------------------------- */
+.hero-logo { max-block-size: 600px; inline-size:auto; }
+@media (min-width: 1200px) { .hero-logo { max-block-size: 180px; } }
+.home .hero-logo { max-block-size: 600px; }
+@media (min-width: 1200px) { .home .hero-logo { max-block-size: 600px; } }
+
+.logo-animate { animation: hero-pop 550ms ease-out both, hero-bob 6s ease-in-out 800ms infinite; }
+@keyframes hero-pop { 0%{ transform: scale(.92) translateY(8px); opacity:0; } 100%{ transform: scale(1) translateY(0); opacity:1; } }
+@keyframes hero-bob { 0%{ transform: translateY(0); } 50%{ transform: translateY(-4px); } 100%{ transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .logo-animate { animation: none; } }
+
+/* Static hero image safety */
+.home section.bg-white.shadow-sm.bleed-x .hero-logo{
+  inline-size:auto !important; block-size:auto !important;
+  max-inline-size: clamp(440px, 30vw, 600px); max-block-size: clamp(450px, 20vw, 600px);
+  object-fit: contain; aspect-ratio: auto;
+}
+.home section.bg-white.shadow-sm.bleed-x .hero-logo.img-fluid {
+  inline-size:auto !important; block-size:auto !important; max-inline-size: clamp(240px, 30vw, 600px) !important;
+}
+@media (min-width:1600px){ .home section.bg-white.shadow-sm.bleed-x .d-xl-flex{ align-items:center; gap:2rem; } }
+.home section.bg-white.shadow-sm.bleed-x .prose{ min-inline-size:0; }
+
+/* -------------------------------------------------------------------
+   9) Links & Messaging Polish
+------------------------------------------------------------------- */
+/* Thicker outlines for outline buttons (visual weight on wide layouts) */
+.btn-outline-light, .btn-outline-dark, .btn-outline-secondary { border-width: 3px; }
+
+/* -------------------------------------------------------------------
+   10) Fonts — Denton (self-hosted)
+------------------------------------------------------------------- */
+@font-face{
+  font-family:'Denton';
+  src:url('/fonts/Denton-Regular.woff2') format('woff2'), url('/fonts/Denton-Regular.woff') format('woff');
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Denton';
+  src:url('/fonts/Denton-Bold.woff2') format('woff2'), url('/fonts/Denton-Bold.woff') format('woff');
+  font-weight:700; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Denton';
+  src:url('/fonts/Denton-Italic.woff2') format('woff2'), url('/fonts/Denton-Italic.woff') format('woff');
+  font-weight:400; font-style:italic; font-display:swap;
+}
+@font-face{
+  font-family:'Denton';
+  src:url('/fonts/Denton-Regular-subset.woff2') format('woff2');
+  font-weight:400; font-style:normal; font-display:swap; unicode-range:U+0000-00FF;
+}
+
+/* -------------------------------------------------------------------
+   11) Helper Variants
+------------------------------------------------------------------- */
+/* Narrow container variant (optional) */
+.container-narrow { max-inline-size: 1100px; margin-inline:auto; }
+
+/* Homepage/marketing card layout — Masonry-like fallback using grid auto-rows */
+.masonry {
+  display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; grid-auto-rows: 1px;
+}
+.masonry > * { break-inside: avoid; }
+
+/* -------------------------------------------------------------------
+   12) MSN-style Portal Grid (Homepage)
+------------------------------------------------------------------- */
+.msn-wrap { margin-block: 1rem 2rem; }
+.msn-grid {
+  display: grid;
+  gap: clamp(12px, 1.5vw, 18px);
+  grid-template-columns: 1fr; /* mobile: single column */
+  grid-template-areas:
+    "hero"
+    "center"
+    "left"
+    "right";
+}
+@media (min-width: 768px){
+  .msn-grid {
+    grid-template-columns: 1fr 1fr; /* tablet: 2 columns */
+    grid-template-areas:
+      "hero  hero"
+      "left  center"
+      "right center";
+  }
+}
+@media (min-width: 1200px){
+  .msn-grid {
+    grid-template-columns: 1.05fr 1.4fr 0.85fr; /* desktop: 3 rails */
+    grid-template-areas:
+      "hero   hero   hero"
+      "left   center right";
+  }
+}
+.msn-hero { grid-area: hero; }
+.msn-left { grid-area: left; display:grid; gap: clamp(12px,1.2vw,16px); align-content:start; }
+.msn-center { grid-area: center; display:grid; gap: clamp(12px,1.2vw,16px); align-content:start; }
+.msn-right { grid-area: right; display:grid; gap: clamp(12px,1.2vw,16px); align-content:start; }
+
+/* Generic module shell (portal look) */
+.module { background: var(--surface); border:1px solid var(--border); border-radius: var(--card-radius); box-shadow: 0 1px 2px rgba(0,0,0,.05); overflow: hidden; }
+.module .module-hd { display:flex; align-items:center; justify-content:space-between; padding:.75rem 1rem; border-bottom:1px solid var(--border); background: color-mix(in srgb, var(--surface) 92%, #fff 8%); }
+.module .module-bd { padding: 1rem; }
+.module .module-ft { padding: .75rem 1rem; border-top:1px solid var(--border); }
+
+/* Dark-mode polish for module headers */
+@media (prefers-color-scheme: dark){
+  .module .module-hd { background: color-mix(in srgb, var(--surface) 92%, #000 8%); border-bottom-color: color-mix(in srgb, var(--border) 85%, #000 15%); }
+}
+:root[data-theme="dark"] .module .module-hd { background: color-mix(in srgb, var(--surface) 92%, #000 8%); border-bottom-color: color-mix(in srgb, var(--border) 85%, #000 15%); }
+
+/* Story list (left rail) */
+.story { display:flex; gap:.75rem; align-items:flex-start; padding:.625rem .25rem; border-bottom:1px dashed var(--border); }
+.story:last-child { border-bottom:0; }
+.story .thumb { inline-size:72px; block-size:72px; border-radius:.5rem; object-fit:cover; }
+.story .meta .kicker { text-transform:uppercase; letter-spacing:.06em; font-size:.75rem; color: var(--text-muted); }
+.story .meta .title { font-weight:700; line-height:1.25; }
+.story .meta .sub { font-size:.86rem; color: var(--text-muted); }
+
+/* Static hero card (when no video hero) */
+.hero-card { background: var(--surface); border:1px solid var(--border); border-radius: var(--card-radius); padding: clamp(1rem, 2vw, 1.5rem); display:grid; gap:1rem; }
+@media (min-width: 1200px){ .hero-card { grid-template-columns: 1fr 1.2fr; align-items:center; } }
+
+/* Tighter lists inside modules */
+.module .list-unstyled > li + li { margin-top: .5rem; }
+
+/* Small utility to allow slight container bleed when desired */
+.bleed { margin-inline: calc(-1 * min(2vw, 16px)); }
+
+/* -------------------------------------------------------------------
+   12b) Homepage viewport centering & width
+   - Narrows and centers the home container so it doesn't feel too wide/left-leaning
+------------------------------------------------------------------- */
+:root { --home-max: 1280px; }
+
+/* Tighter, centered container just for the homepage */
+.home .container--content { width: min(94% - 1rem, var(--home-max)); margin-inline: auto; }
+@media (min-width: 968px){
+  .home .container--content { width: min(92% - 1.25rem, var(--home-max)); }
+}
+
+/* Ensure the MSN grid wrapper has symmetric side padding and is visually centered */
+.home .msn-wrap { padding-inline: clamp(12px, 2vw, 24px); margin-inline: auto; }
+
+/* Optional: slightly rebalance desktop rail proportions so center feels visually centered */
+@media (min-width: 1200px){
+  .home .msn-grid { grid-template-columns: 1fr 1.35fr 0.9fr; }
+}
+
+/* If any full-bleed helpers were used inside home, keep them from pulling left */
+.home .bleed { margin-inline: 0; }
+
+/* -------------------------------------------------------------------
+   12c) Homepage viewport adjustment — wider, balanced centering
+------------------------------------------------------------------- */
+:root { --home-max: 1440px; }
+
+/* Widen the home container slightly and keep it centered */
+.home .container--content { width: min(96% - 1rem, var(--home-max)); margin-inline: auto; }
+@media (min-width: 968px){
+  .home .container--content { width: min(95% - 1.25rem, var(--home-max)); }
+}
+
+/* Adjust MSN wrapper to feel balanced */
+.home .msn-wrap { padding-inline: clamp(16px, 2.5vw, 32px); margin-inline: auto; max-width: var(--home-max); }
+
+/* Desktop rail rebalance */
+@media (min-width: 1200px){
+  .home .msn-grid { grid-template-columns: 1.1fr 1.5fr 1fr; }
+}
+
+/* -------------------------------------------------------------------
+   12d) Homepage viewport — extra wide centralization
+------------------------------------------------------------------- */
+:root { --home-max: 1680px; }
+
+/* Widen the home container substantially and center it */
+.home .container--content { width: min(98% - 1rem, var(--home-max)); margin-inline: auto; }
+@media (min-width: 968px){
+  .home .container--content { width: min(97% - 1.25rem, var(--home-max)); }
+}
+
+/* MSN wrapper centered with generous padding */
+.home .msn-wrap { padding-inline: clamp(20px, 3vw, 40px); margin-inline: auto; max-width: var(--home-max); }
+
+/* Desktop grid proportions slightly expanded */
+@media (min-width: 1200px){
+  .home .msn-grid { grid-template-columns: 1.15fr 1.6fr 1.05fr; }
+}
+
+/* -------------------------------------------------------------------
+   12e) Homepage container unclamp (force wide + centered)
+   - Use with <div class="home-wide msn-wrap"> in home.html
+------------------------------------------------------------------- */
+:root{ --home-max: 1620px; --home-gutter: clamp(16px, 2.5vw, 48px); }
+
+/* 1) A dedicated, wide, centered viewport for the homepage */
+.home .home-wide{ max-width: var(--home-max); margin-inline: auto; padding-inline: var(--home-gutter); width: 100%; }
+
+/* 2) Neutralize any Bootstrap containers INSIDE <main> on the homepage
+      (prevents double-clamping from base.html wrappers) */
+.home main > .container,
+.home main > .container-sm,
+.home main > .container-md,
+.home main > .container-lg,
+.home main > .container-xl,
+.home main > .container-xxl,
+.home .container--content{ max-width: none !important; width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; }
+
+/* 3) Keep the MSN grid balanced on desktop with a generous center rail */
+@media (min-width: 1200px){
+  .home .msn-grid{ grid-template-columns: 1.25fr 1.8fr 1.25fr; }
+}
+
+/* 4) Optional hero full-breathe within the wide viewport */
+.home .msn-hero .hero-card, .home .cutech-hero{ border-radius: var(--card-radius); }
+
+/* Homepage: extra-wide, centralized viewport (MSN-style) */
+:root{
+  --home-max: 1620px;                    /* bump to 2048px or 100vw if you want */
+  --home-gutter: clamp(16px, 2.5vw, 48px);
+}
+
+.home .home-viewport{
+  max-width: var(--home-max);
+  margin-inline: auto;
+  padding-inline: var(--home-gutter);
+  width: 100%;
+}
+
+/* Neutralize any inner containers on the homepage to avoid double clamping */
+.home .container,
+.home .container-sm,
+.home .container-md,
+.home .container-lg,
+.home .container-xl,
+.home .container-xxl,
+.home .container--content{
+  max-width: none !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Wider, balanced desktop rails for the MSN grid */
+@media (min-width: 1200px){
+  .home .msn-grid{ grid-template-columns: 1.25fr 1.8fr 1.25fr; }
+}
+
+
+@media print {
+  nav, .navbar, .alert, .btn, .offcanvas, .pagination, .breadcrumb, footer,
+  .site-toolbar, .site-actions { display: none !important; }
+
+  .container, .container-fluid, .container-lg, .container-xl, .container-xxl {
+    width: 100% !important; max-width: 100% !important;
+    padding: 0 !important; margin: 0 !important;
+  }
+
+  /* Optional: collapse Bootstrap row gutters on print */
+  .row { --bs-gutter-x: 0; --bs-gutter-y: 0; }
+
+  .card, .card-body { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+  img { max-width: 100% !important; height: auto !important; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: 90%; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+
+/* Brand/logo sizing */
+.navbar-brand .navbar-logo { height: 34px; width: auto; }
+
+/* Layout grid:
+   The <main> has BOTH classes: .content-grid and .main-shell.
+   We assign display/grid on that element and switch modes via a layout-* flag. */
+.content-grid.main-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* With sidebar (default) */
+.content-grid.main-shell.layout-with-sidebar { grid-template-columns: 1fr; }
+@media (min-width: 992px){
+  .content-grid.main-shell.layout-with-sidebar { grid-template-columns: minmax(0,1fr) 300px; }
+}
+
+/* No sidebar (homepage) */
+.content-grid.main-shell.layout-no-sidebar { grid-template-columns: 1fr !important; }
+.content-grid.main-shell.layout-no-sidebar > aside { display: none !important; } /* don’t reserve space */
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  position: static; width: auto; height: auto; padding: .25rem .5rem; background: #fff; z-index: 2000;
+}
+:root {
+  --link-color: #2c6d06;
+  --link-hover: #6a0451;
+  --link-active: #2f4502;
+  --link-visited: #0a3d06;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+  color: var(--link-hover);
+}
+
+a:active {
+  color: var(--link-active);
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+/* Make all custom cards wider */
+.custom-card {
+  min-width: 500px;   /* ensures they don’t shrink too small */
+  max-width: 700px;   /* keeps them from stretching too wide */
+  flex: 1;            /* allows them to expand evenly in flex/grid layouts */
+}
+
+/* Optional: adjust responsiveness */
+@media (max-width: 768px) {
+  .custom-card {
+    max-width: 100%;  /* full width on small screens */
+  }
+}
+
+/* Make each card 100% wider than its current size */
+.custom-col {
+  flex: 0 0 100%;   /* force each to take full row width */
+  max-width: 100%;  /* prevent shrinking */
+}
+
+.wider-card {
+  width: 400%;      /* double the card’s width */
+}
+element.style {
+    width: 8rem;          /* scalable width (instead of just "4") */
+    max-width: 100%;      /* prevents overflow on small screens */
+    min-width: 200px;     /* ensures it doesn’t shrink too small */
+    height: auto;         /* adjusts to content */
+    min-height: 140px;    /* keeps a baseline height */
+    padding: 1rem;        /* adds breathing room inside */
+    box-sizing: border-box; /* ensures padding doesn’t break layout */
+    border-radius: 6px;   /* optional: rounded corners */
+    background-color: #f8f9fa; /* optional: light background */
+}
+
+@media (min-width: 992px) {
+  .navbar .nav-item.flex-grow-1 { max-width: clamp(420px, 40vw, 640px); }
+}
+
+
+/* Custom Styles for Navbar Brand */
+
+/* Ensure the navbar itself has a higher z-index if it's sticky/fixed */
+.navbar {
+    z-index: 1050; /* Bootstrap's default sticky-top z-index is 1030, modal is 1050 */
+}
+
+.navbar-brand-extended {
+    position: relative; /* Allows z-index and potential offsets */
+    z-index: 1060;     /* Higher than the navbar, ensures it sits on top of content below */
+    margin-bottom: -40px; /* Adjust this value to control how much it "floats" down. */
+                         /* Start with a negative value like -20px or -40px and increase as needed */
+    padding-bottom: 0;   /* Remove any default padding that might counteract margin-bottom */
+}
+
+.navbar-brand-extended .navbar-logo {
+    width: 120px; /* Control the logo image width */
+    height: auto; /* Maintain aspect ratio */
+    /* You might need to add max-width: 100% for responsiveness if needed */
+}
+
+/* Adjust text size for "Clismart University" if it's too small next to bigger logo */
+.navbar-brand-extended .fw-bold {
+    font-size: 1.5rem; /* Example: adjust as needed, e.g., 1.25rem, 1.75rem */
+    line-height: 1; /* Helps vertical alignment */
+}
+
+/* Responsive adjustments for smaller screens (e.g., md breakpoint and below) */
+@media (max-width: 991.98px) { /* Corresponds to Bootstrap's lg breakpoint */
+    .navbar-brand-extended {
+        margin-bottom: 0; /* Reset for mobile/smaller screens to prevent layout issues */
+        position: static; /* Or unset */
+        z-index: auto;    /* Or unset */
+    }
+    .navbar-brand-extended .navbar-logo {
+        width: 40px; /* Smaller logo for mobile */
+    }
+    .navbar-brand-extended .fw-bold {
+        font-size: 1rem; /* Smaller text for mobile */
+    }
+}
+
+/* Floating brand isolated */
+.navbar-brand.brand-3x {
+  position: absolute;
+  top: calc(12px);
+  left: 1rem;
+  z-index: 1031;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  transform: none;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+  
+  /* Continuous floating animation */
+  animation: floatBrand 4s ease-in-out infinite;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Hover effect: overrides animation slightly */
+.navbar-brand.brand-3x:hover {
+  transform: translateY(-12px) scale(1.05);
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,0.35));
+}
+
+/* Logo sizing */
+.navbar-brand.brand-3x .brand-logo {
+  max-height: 90px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+/* Text styling with glow */
+.navbar-brand.brand-3x .brand-text {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #1a1a1a;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Text hover glow */
+.navbar-brand.brand-3x:hover .brand-text {
+  color: #0a3d0a;
+  text-shadow: 0 0 8px rgba(0,128,0,0.5);
+}
+
+/* Keyframes for floating effect */
+@keyframes floatBrand {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.navbar .container-xxl {
+  padding-right: 0;
+}
+.navbar-nav {
+  padding-right: 1.5rem; /* adjust to taste */
+}
+
+/*News & Events*/
+.navbar .btn {
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  border-radius: 50px; /* pill shape */
+  transition: all 0.3s ease;
+}
+
+.navbar .btn:hover {
+  background-color: #0a3d0a; /* darker green */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+
+.nav-search-wrap input[type="search"] {
+  width: 160px;
+  transition: width 0.3s ease;
+}
+
+.nav-search-wrap input[type="search"]:focus {
+  width: 280px;
+}
+.btn-apply {
+  background: linear-gradient(135deg, #28a745, #218838);
+  color: #fff;
+  font-weight: bold;
+  border-radius: 50px;
+  padding: 0.4rem 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-apply:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+  .btn-apply {
+    font-size: 0.9rem;
+    padding: 0.3rem 0.8rem;
+  }
+}
+
+/* Hero section styles — reusable and responsive*/
+
+.hero-viewport {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding-block: 2rem;
+  background-color: var(--bs-body-bg); /* Optional: match your theme*/
+}
+
+.hero-container {
+  width: 80%;
+  max-width: 1200px;
+  margin-inline: auto;
+
+  @media (max-width: 768px) {
+    width: 95%;
+  }
+
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-viewport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 0;
+  background-color: var(--bs-body-bg); // Optional
+}
+
+.hero-container {
+  width: 80%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* End of file */

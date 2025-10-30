@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/pyrightconfig.json",
+  "include": ["."],
+  "ignore": ["**/migrations"],
+  "executionEnvironments": [
+    {
+      "root": ".",
+      "extraPaths": [
+        "."
+      ]
+    }
+  ],
+  "typeCheckingMode": "basic"
+}
+

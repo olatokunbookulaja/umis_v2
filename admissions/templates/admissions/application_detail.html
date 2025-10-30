@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Application' %} {{ application.reference }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">{% trans 'Application' %} {{ application.reference }}</h1>
+  <a class="btn btn-outline-secondary" href="{% url 'admissions:cycle_list' %}">{% trans 'All cycles' %}</a>
+  
+</div>
+
+<div class="row g-3">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <dl class="row">
+          <dt class="col-sm-3">{% trans 'Cycle' %}</dt>
+          <dd class="col-sm-9">{{ application.cycle.title }}</dd>
+          <dt class="col-sm-3">{% trans 'Status' %}</dt>
+          <dd class="col-sm-9">{{ application.get_status_display }}</dd>
+          <dt class="col-sm-3">{% trans 'Submitted' %}</dt>
+          <dd class="col-sm-9">{{ application.submitted_at|default:'–' }}</dd>
+        </dl>
+        {% if application.status == 'DRAFT' %}
+        <div class="mt-2">
+          <a class="btn btn-sm btn-primary" href="{% url 'admissions:application_submit' reference=application.reference %}">{% trans 'Submit Application' %}</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="card-title mb-0">{% trans 'Program choices' %}</h5>
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'admissions:application_choices' reference=application.reference %}">{% trans 'Edit' %}</a>
+        </div>
+        <ol class="mb-0">
+          {% for pc in application.choices.all %}
+            <li>{{ pc.program.name }}</li>
+          {% empty %}
+            <li class="text-muted">{% trans 'No choices yet.' %}</li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="card-title mb-0">{% trans 'Education history' %}</h5>
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'admissions:application_education' reference=application.reference %}">{% trans 'Manage' %}</a>
+        </div>
+        <ul class="mb-0">
+          {% for e in application.education.all %}
+            <li>{{ e.institution_name }} — {{ e.qualification }}</li>
+          {% empty %}
+            <li class="text-muted">{% trans 'No education history yet.' %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">{% trans 'Offer' %}</h5>
+        {% if application.offer %}
+          <p class="mb-2">{% trans 'Current status' %}: {{ application.offer.get_status_display }}</p>
+          <div class="btn-group" role="group">
+            <a class="btn btn-success" href="{% url 'admissions:offer_action' reference=application.reference action='accept' %}">{% trans 'Accept' %}</a>
+            <a class="btn btn-danger" href="{% url 'admissions:offer_action' reference=application.reference action='reject' %}">{% trans 'Reject' %}</a>
+            <a class="btn btn-warning" href="{% url 'admissions:offer_action' reference=application.reference action='defer' %}">{% trans 'Defer' %}</a>
+          </div>
+        {% else %}
+          <p class="text-muted">{% trans 'No offer available yet.' %}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="card-title mb-0">{% trans 'Documents' %}</h5>
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'admissions:application_uploads' reference=application.reference %}">{% trans 'Upload' %}</a>
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for d in application.documents.all %}
+            <li class="list-group-item"><small>{{ d.get_doc_type_display }} — {% if d.file %}<a href="{{ d.file.url }}" target="_blank">{{ d.file.name }}</a>{% else %}–{% endif %}</small></li>
+          {% empty %}
+            <li class="list-group-item text-muted">{% trans 'No documents uploaded.' %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="card-title mb-0">{% trans 'Referees' %}</h5>
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'admissions:application_referees' reference=application.reference %}">{% trans 'Manage' %}</a>
+        </div>
+        <ul class="list-unstyled mb-0">
+          {% for r in application.referees.all %}
+            <li><small>{{ r.name }} — {{ r.email }}</small></li>
+          {% empty %}
+            <li class="text-muted"><small>{% trans 'No referees yet.' %}</small></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
